@@ -20,7 +20,7 @@ export function ProfileIcon() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="rounded-full focus:outline-none mt-1.5 ">
+        <button className="rounded-md focus:outline-none  ">
           <Image
             src="/profile.png"
             alt="Profile"

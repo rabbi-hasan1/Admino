@@ -1,67 +1,73 @@
 "use client";
-import { Bell, Menu } from "lucide-react";
+import navLinks from "../navbar/Navdata";
+import { ModeToggle } from "./ModeToggle";
+
+import { Bell, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button } from "../ui/button";
-import { ModeToggle } from "./ModeToggle";
+import Logo from "./Logo";
+import MobileNav from "./MobileNav";
 import { ProfileIcon } from "./Profile";
-import SearchBar from "./SearchBar";
-import SideBar from "./SideBar";
 
-function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const router = useRouter();
-  const handleMenuClick = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const isLogined: boolean = true;
-
+  const isLoggedIn: boolean = true;
   return (
     <>
-      <div className="flex items-center md:w-[90%] md:mx-auto px-3 py-1 justify-between  md:border-none md:p-4 border-b border-gray-200 dark:border-gray-800">
-        <div className="flex flex-row gap-2">
-          <Menu
-            className="h-6 w-6  dark:text-gray-400 cursor-pointer"
-            onClick={handleMenuClick}
-          />
-          <Link href="/" className="font-semibold text-xl ">
-            Admino
+      <header className="sticky top-0 z-50 w-full border-b backdrop-blur-lg bg-white/20 dark:bg-black/60">
+        <div className="mx-auto flex h-15 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight"
+          >
+            <Logo />
           </Link>
-        </div>
 
-        <SearchBar />
+          <nav className="hidden md:flex gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="relative font-medium text-xl hover:text-amber-400 transition group"
+              >
+                {link.name}
+                <span className="absolute left-1/2 -bottom-1.5 h-1 w-0 bg-amber-500 transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+              </Link>
+            ))}
+          </nav>
 
-        <div className="flex items-center justify-end p-2 gap-3 cursor-pointer">
-          <div className="border relative border-gray-200 dark:border-gray-800  p-1.5  rounded-full">
-            <Bell className="h-5 w-5 text-gray-500 dark:text-gray-400 active:fill-blue-500" />
-            <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
-              2
-            </span>
-          </div>
-          <ModeToggle />
-          <div>
-            {isLogined ? (
+          <div className="flex items-center gap-2 md:gap-3">
+            {isLoggedIn ? (
               <ProfileIcon />
             ) : (
-              <Button
+              <button
                 onClick={() => router.push("/login")}
-                variant="my"
-                className="bg-blue-500 active:scale-110 cursor-pointer transition-all duration-100 ease-linear"
+                className="bg-blue-500 text-white px-2 py-1.5 md:px-3 md:py-1 text-sm  md:text-base rounded-md hover:bg-blue-600 cursor-pointer transition"
               >
                 Login
-              </Button>
+              </button>
             )}
+            <ModeToggle />
+            <div className="border relative border-gray-200 dark:border-gray-800  p-1.5  rounded-full">
+              <Bell className="h-5 w-5  active:fill-blue-500" />
+              <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+                2
+              </span>
+            </div>
+
+            <button
+              onClick={() => setOpen(!open)}
+              className="md:hidden flex items-center justify-center cursor-pointer rounded-md border shadow-2xl border-black/15 dark:border-gray-800 p-1.5 py-1.5"
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      {isMenuOpen && (
-        <SideBar onClose={() => setIsMenuOpen(false)} isMenuOpen={isMenuOpen} />
-      )}
+      {open && <MobileNav onClose={() => setOpen(false)} />}
     </>
   );
 }
-
-export default Navbar;
