@@ -19,11 +19,11 @@ const otherFeatures = [
 
 function Comparison() {
   return (
-    <section className="w-full py-16 select-none">
+    <section className="w-full py-5 select-none">
       <div className="max-w-6xl  mx-auto px-4">
         <div className="text-center mb-12">
           <Buttons>Comparison</Buttons>
-          <h1 className="text-2xl md:text-5xl mt-4 font-mono select-none font-semibold  mx-auto">
+          <h1 className="text-2xl md:text-5xl mt-4 font-mono font-semibold  mx-auto">
             Compare PrepLab with Other Platforms and See the Difference{" "}
           </h1>
         </div>
@@ -42,7 +42,9 @@ function Comparison() {
                   className="flex items-center gap-3 border-b pb-3 last:border-none last:pb-0"
                 >
                   <CircleCheck className="text-green-600 shrink-0" size={20} />
-                  <span className="text-sm md:text-xl">{feature}</span>
+                  <span className="text-[16px] md:text-xl font-medium font-mono">
+                    {feature}
+                  </span>
                 </div>
               ))}
             </div>
@@ -60,7 +62,9 @@ function Comparison() {
                   className="flex items-center gap-3 border-b pb-3 last:border-none last:pb-0"
                 >
                   <CircleX className="text-red-500 shrink-0" size={20} />
-                  <span className="text-sm md:text-xl">{feature}</span>
+                  <span className="text-[16px] md:text-xl font-medium font-mono">
+                    {feature}
+                  </span>
                 </div>
               ))}
             </div>

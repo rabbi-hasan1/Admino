@@ -17,7 +17,7 @@ const Footer = () => {
               your performance, and improve your ranking.
             </p>
 
-            <div className="mt-5 flex gap-3">
+            <div className="mt-3 flex gap-3">
               {[
                 { icon: Mail, href: "#" },
                 { icon: Mail, href: "#" },
@@ -114,7 +114,7 @@ const Footer = () => {
 
           <div className="flex gap-6 font-mono font-semibold">
             <Link
-              href="#"
+              href="#faq"
               className=" hover:text-orange-500  transition-colors "
             >
               Privacy
