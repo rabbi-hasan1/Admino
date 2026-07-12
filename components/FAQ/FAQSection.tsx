@@ -7,7 +7,7 @@ import faqDatas from "./FAQdata";
 function FAQSection() {
   const [openId, setOpenId] = useState<number | null>(null);
   return (
-    <section className="w-full py-10">
+    <section className="w-full py-10 -mt-5">
       <div className="max-w-4xl mx-auto px-4">
         <div className="flex flex-col justify-center gap-3 md:gap-5 text-center mb-8">
           <Buttons>FAQs</Buttons>

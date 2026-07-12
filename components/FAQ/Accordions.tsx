@@ -16,12 +16,12 @@ interface AccordionProps {
 
 export default function Accordion({ faq, open, onToggle }: AccordionProps) {
   return (
-    <div className="my-3 w-full rounded-md border">
+    <div className="my-3 w-full rounded-md border font-bangla">
       <button
         onClick={onToggle}
-        className="flex w-full items-center border-b md:border-none rounded-md justify-between px-4 py-3"
+        className="flex w-full items-center border-b md:border-none rounded-md justify-between px-4 py-3.5"
       >
-        <h3 className="text-lg font-semibold md:text-2xl">{faq.question}</h3>
+        <h3 className="text-[17px] font-medium md:text-xl ">{faq.question}</h3>
 
         <ChevronDown
           className={`transition-transform duration-300 ${
@@ -36,7 +36,7 @@ export default function Accordion({ faq, open, onToggle }: AccordionProps) {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="p-4 md:pt-0 md:text-xl">{faq.answer}</p>
+          <p className="p-4 md:pt-0 md:text-[18px]">{faq.answer}</p>
         </div>
       </div>
     </div>
