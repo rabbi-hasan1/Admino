@@ -17,7 +17,7 @@ function StduentRevewCard({
   image,
 }: StudentReviewCardProps) {
   return (
-    <div className="w-full md:w-sm h-fit px-5 my-3  py-3 border rounded-md bg-orange-50 dark:bg-[linear-gradient(rgb(5,0,0)_0%,rgb(25,0,0)_147.2%)] ">
+    <div className="w-full md:w-sm h-fit px-5   py-3 border rounded-md bg-orange-50 dark:bg-[linear-gradient(rgb(5,0,0)_0%,rgb(25,0,0)_147.2%)] ">
       <div className="flex gap-2 items-center border-b pb-3 ">
         <Image
           src={image}

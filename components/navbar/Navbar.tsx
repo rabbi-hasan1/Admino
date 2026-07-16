@@ -13,7 +13,7 @@ import { ProfileIcon } from "./Profile";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
-  const isLoggedIn: boolean = true;
+  const isLoggedIn: boolean = false;
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur-lg bg-white/20 dark:bg-black/60">

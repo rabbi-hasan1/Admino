@@ -20,10 +20,10 @@ const otherFeatures = [
 function Comparison() {
   return (
     <section className="w-full py-5 select-none">
-      <div className="max-w-6xl  mx-auto px-4">
+      <div className="max-w-7xl  mx-auto px-4">
         <div className="text-center mb-12">
           <Buttons>Comparison</Buttons>
-          <h1 className="text-2xl md:text-5xl mt-4 font-mono font-semibold  mx-auto">
+          <h1 className="text-2xl md:text-4xl mt-4 max-w-3xl md:mt-6 font-mono font-semibold  mx-auto">
             Compare PrepLab with Other Platforms and See the Difference{" "}
           </h1>
         </div>

@@ -1,4 +1,5 @@
 import Footer from "@/components/common/Footer";
+import SmoothScroll from "@/components/common/SmoothScroll";
 import Navbar from "@/components/navbar/Navbar";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
@@ -48,6 +49,7 @@ export default function RootLayout({
         >
           <main>
             <Navbar />
+            <SmoothScroll />
             {children}
             <Footer />
           </main>
